@@ -1,0 +1,977 @@
+bash
+
+cat > /mnt/user-data/outputs/pubertad_climaterio_menopausia.html << 'EOF'
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pubertad, Climaterio y Menopausia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #fff0f4;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 20px;
+    color: #333;
+  }
+  .infografia {
+    max-width: 740px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* HEADER */
+  .header {
+    background: #d63384;
+    border-radius: 16px;
+    padding: 22px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .header p {
+    color: #ffd6e8;
+    font-size: 13px;
+  }
+  .header::before, .header::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    top: 50%; transform: translateY(-50%);
+  }
+  .header::before { left: 20px; }
+  .header::after  { right: 20px; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    border-radius: 12px;
+    padding: 9px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: -8px;
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.88);
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-left: 6px solid #d63384;
+  }
+  .card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .card p, .card li {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #5a2040;
+  }
+  .card ul { padding-left: 16px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+  /* PILL BOX */
+  .pill {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .pill strong { display: block; font-size: 12px; margin-bottom: 3px; }
+
+  /* HORMONE CASCADE */
+  .cascade {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: rgba(255,255,255,0.88);
+    border-radius: 12px;
+  }
+  .cascade-box {
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 11px;
+    min-width: 90px;
+  }
+  .cascade-box strong { display: block; font-size: 12px; font-weight: 700; }
+  .arrow-right {
+    font-size: 20px;
+    color: #d63384;
+    font-weight: 700;
+  }
+
+  /* TANNER */
+  .tanner-box {
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .tanner-box strong { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+
+  /* STRAW TIMELINE */
+  .straw-wrap {
+    background: rgba(245,243,255,0.95);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .straw-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4c1d95;
+    margin-bottom: 14px;
+  }
+  .timeline-line {
+    position: relative;
+    height: 4px;
+    background: #7c3aed;
+    border-radius: 2px;
+    margin: 18px 0 10px;
+  }
+  .fmp-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #d63384;
+  }
+  .fmp-label {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: #d63384;
+    white-space: nowrap;
+  }
+  .straw-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .straw-phase {
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .straw-phase strong { display: block; font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+
+  /* TABLE */
+  .tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tabla thead tr { background: #7c3aed; color: #fff; }
+  .tabla th { padding: 9px 10px; text-align: center; font-size: 12px; }
+  .tabla td { padding: 8px 10px; text-align: center; }
+  .tabla tr:nth-child(odd)  { background: rgba(252,231,243,0.7); }
+  .tabla tr:nth-child(even) { background: rgba(233,213,255,0.5); }
+  .tabla td:first-child { font-weight: 600; text-align: left; color: #831843; }
+
+  /* KEY FACTS GRID */
+  .fact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .fact-item {
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* MESSAGE */
+  .mensaje {
+    background: #d63384;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+  }
+  .mensaje h3 { color: #fff; font-size: 15px; margin-bottom: 8px; }
+  .mensaje p  { color: #ffe0f0; font-size: 13px; line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    background: rgba(244,114,182,0.35);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 11px;
+    color: #7a1040;
+  }
+
+  /* BORDER-LEFT COLORS */
+  .bl-pink    { border-left-color: #d63384; }
+  .bl-purple  { border-left-color: #9333ea; }
+  .bl-orange  { border-left-color: #f97316; }
+  .bl-blue    { border-left-color: #3b82f6; }
+  .bl-green   { border-left-color: #059669; }
+  .bl-red     { border-left-color: #dc2626; }
+  .bl-yellow  { border-left-color: #eab308; }
+
+  /* BG COLOR HELPERS */
+  .bg-pink-light  { background: #fff0f8; }
+  .bg-purple-light{ background: #f3e8ff; }
+  .bg-blue-light  { background: #e0f2fe; }
+  .bg-orange-light{ background: #fff7ed; }
+  .bg-green-light { background: #ecfdf5; }
+  .bg-yellow-light{ background: #fef9c3; }
+  .bg-red-light   { background: #fef2f2; }
+  .bg-gray-light  { background: #f5f3ff; }
+
+  /* CONTRAINDICACIONES */
+  .contra-item {
+    padding: 6px 10px;
+    font-size: 11px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    color: inherit;
+  }
+  .contra-item:last-child { border-bottom: none; }
+
+  /* NOTE BAR */
+  .note-bar {
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ESQUEMAS ROW */
+  .esquemas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .esquema-box {
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .esquema-box strong { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+
+  /* EJE HHO */
+  .eje-wrap {
+    background: rgba(252,228,240,0.9);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .eje-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a1040;
+    margin-bottom: 12px;
+  }
+  .eje-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .eje-box {
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+  }
+  .eje-box strong { display: block; font-size: 12px; font-weight: 700; }
+  .eje-box span   { font-size: 10px; }
+  .feedback-note {
+    font-size: 10px;
+    color: #7a1040;
+    text-align: right;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4, .grid-5,
+    .straw-grid, .esquemas-grid, .fact-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cascade { flex-direction: column; }
+    .eje-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="infografia">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>🌸 Pubertad, Climaterio y Menopausia</h1>
+    <p>Ginecología · Repaso completo para el examen</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- SECCIÓN 1: PUBERTAD -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#e8a0c0; color:#7a1040;">🌸 Sección 1: Pubertad</div>
+
+  <div class="card bl-pink bg-pink-light">
+    <h3 style="color:#7a1040;">Definición</h3>
+    <p>Proceso de maduración <strong style="color:#d63384;">cognitiva, psicosocial y biológica</strong>. El crecimiento y el desarrollo de las características sexuales secundarias son sus manifestaciones más visibles.</p>
+  </div>
+
+  <!-- Eje HHO -->
+  <div class="eje-wrap">
+    <div class="eje-title">⚙️ Activación del eje Hipotálamo-Hipófisis-Ovario</div>
+    <div class="eje-row">
+      <div class="eje-box" style="background:#f8b4d9;">
+        <strong style="color:#7a1040;">GnRH</strong>
+        <span style="color:#9a3060;">Hipotálamo<br>Pulsos nocturnos</span>
+      </div>
+      <div class="arrow-right">→</div>
+      <div class="eje-box" style="background:#c084c8;">
+        <strong style="color:#fff;">FSH / LH</strong>
+        <span style="color:#ffe0ff;">Adenohipófisis<br>Pulsátil</span>
+      </div>
+      <div class="arrow-right">→</div>
+      <div class="eje-box" style="background:#f472b6;">
+        <strong style="color:#fff;">Estrógenos</strong>
+        <span style="color:#ffe0f6;">Ovario<br>↑ Estradiol</span>
+      </div>
+      <div class="arrow-right">→</div>
+      <div class="eje-box" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Kisspeptinas</strong>
+        <span style="color:#5b21b6;">Control neuronal<br>de GnRH</span>
+      </div>
+    </div>
+    <div class="feedback-note">↩ Retroalimentación negativa (estrógenos inhiben GnRH/FSH/LH)</div>
+  </div>
+
+  <!-- Cambios físicos -->
+  <div class="card bl-pink" style="background:rgba(255,255,255,0.9);">
+    <h3 style="color:#7a1040; margin-bottom:10px;">Cambios físicos principales</h3>
+    <div class="grid-4">
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">Desarrollo mamario</strong>
+        <span style="color:#9d174d;">Telarquia<br>↑ gonadotropinas noc.</span>
+      </div>
+      <div class="pill" style="background:#f3e8ff;">
+        <strong style="color:#5b21b6;">Crecimiento corporal</strong>
+        <span style="color:#6d28d9;">Estirón puberal<br>Gonadarquia</span>
+      </div>
+      <div class="pill" style="background:#fce4f0;">
+        <strong style="color:#831843;">Vello púbico</strong>
+        <span style="color:#9d174d;">Pubarquia<br>Adrenarquia suprarrenal</span>
+      </div>
+      <div class="pill" style="background:#fdf2f8;">
+        <strong style="color:#831843;">Menarquia</strong>
+        <span style="color:#9d174d;">~2.6 años tras inicio<br>↑ estrógenos ~1 año previo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- ESCALA DE TANNER -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#c084c8;">📊 Escala de Tanner</div>
+
+  <div style="background:rgba(255,255,255,0.9); border-radius:12px; padding:16px;">
+    <div class="grid-5">
+      <div class="tanner-box" style="background:#f9e8ff;">
+        <strong style="color:#7e22ce;">Estadio 1</strong>
+        <span style="color:#6b21a8;">Pecho infantil<br>Sin vello púbico</span>
+      </div>
+      <div class="tanner-box" style="background:#fce7f3;">
+        <strong style="color:#9d174d;">Estadio 2</strong>
+        <span style="color:#9d174d;">Botón mamario<br>Vello escaso</span>
+      </div>
+      <div class="tanner-box" style="background:#fdf4ff;">
+        <strong style="color:#7e22ce;">Estadio 3</strong>
+        <span style="color:#7e22ce;">Aumento pecho<br>Vello rizado</span>
+      </div>
+      <div class="tanner-box" style="background:#fce7f3;">
+        <strong style="color:#9d174d;">Estadio 4</strong>
+        <span style="color:#9d174d;">Areola elevada<br>Vello tipo adulto</span>
+      </div>
+      <div class="tanner-box" style="background:#e0f2fe;">
+        <strong style="color:#0c4a6e;">Estadio 5</strong>
+        <span style="color:#0c4a6e;">Pecho adulto<br>Vello zona muslo</span>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:11px; color:#7a1040; margin-top:10px;">→ Progresión normal → &nbsp;&nbsp; Menarquia ocurre en estadio 4-5</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- ALTERACIONES PUBERTAD -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#f472b6;">⚠️ Alteraciones en la pubertad</div>
+
+  <div class="grid-2">
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">Pubertad precoz</h3>
+      <p style="margin-bottom:8px; color:#7a1040;">&gt; 2.5 DE por debajo de la edad promedio</p>
+      <div class="grid-3" style="gap:6px; margin-bottom:8px;">
+        <div class="pill" style="background:#fce7f3; padding:8px;">
+          <strong style="color:#831843;">Dependiente gonadotropinas</strong>
+          <span style="color:#9d174d;">Eje HHG precoz</span>
+        </div>
+        <div class="pill" style="background:#e9d5ff; padding:8px;">
+          <strong style="color:#5b21b6;">Independiente gonadotropinas</strong>
+          <span style="color:#6d28d9;">Esteroides exógenos</span>
+        </div>
+        <div class="pill" style="background:#fef3c7; padding:8px;">
+          <strong style="color:#92400e;">Incompleta</strong>
+          <span style="color:#92400e;">Telarquia o adrenarquia aisladas</span>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#7a1040; font-weight:600;">Riesgo craneal: pubertad &lt;6 años, progresión rápida, síntomas neurológicos</p>
+      <p style="font-size:10px; color:#9d174d;">Eval.: edad ósea, FSH/LH, RM craneal, eco pélvica</p>
+    </div>
+    <div class="card bl-blue bg-blue-light">
+      <h3 style="color:#1e3a8a;">Pubertad tardía</h3>
+      <p style="margin-bottom:8px; color:#1e40af;">Sin maduración en el 95% del mismo sexo</p>
+      <div class="grid-2" style="gap:6px; margin-bottom:8px;">
+        <div class="pill" style="background:#bfdbfe; padding:8px;">
+          <strong style="color:#1e3a8a;">Hipogonadismo hipergonadótropo</strong>
+          <span style="color:#1e3a8a;">↑FSH ↑LH · Cariotipo</span>
+        </div>
+        <div class="pill" style="background:#dbeafe; padding:8px;">
+          <strong style="color:#1e3a8a;">Hipogonadismo hipogonadótropo</strong>
+          <span style="color:#1e3a8a;">↓FSH ↓LH · RM craneal</span>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#1e3a8a; font-weight:600;">Retraso constitucional: ↓ crecimiento + adrenarquia tardía</p>
+      <p style="font-size:10px; color:#1e40af;">Eval.: edad ósea, FSH, LH, estradiol, TSH, hemograma</p>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- CLIMATERIO Y MENOPAUSIA -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#9333ea;">🌷 Sección 2-3: Climaterio y Menopausia</div>
+
+  <div class="grid-2">
+    <div class="card bl-purple bg-purple-light">
+      <h3 style="color:#5b21b6;">Climaterio / Transición menopaúsica</h3>
+      <p style="color:#6d28d9;">Conjunto de síntomas y signos que anteceden y siguen a la menopausia, como consecuencia de la declinación de la función ovárica.</p>
+      <p style="color:#5b21b6; font-weight:600; margin-top:6px;">Inicia ~5 años antes de la menopausia</p>
+    </div>
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">Menopausia</h3>
+      <p style="color:#7a1040;">Cese permanente de períodos menstruales. Diagnóstico retrospectivo: <strong>12 meses de amenorrea</strong> sin causa patológica.</p>
+      <p style="color:#9d174d; font-weight:600; margin-top:6px;">Promedio: 51 años</p>
+    </div>
+  </div>
+
+  <div class="card bl-orange bg-orange-light">
+    <h3 style="color:#9a3412;">Alteraciones temporales</h3>
+    <p style="color:#9a3412;"><strong>Menopausia precoz:</strong> 40-45 años &nbsp;·&nbsp; <strong>Insuficiencia ovárica primaria (IOP):</strong> &lt; 40 años</p>
+    <p style="font-size:10px; color:#c2410c; margin-top:4px;">Causas IOP: disgenesia gonadal, alteraciones cromosómicas (Turner), autoinmune, iatrogénica (quimio/radio), idiopática</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- CAMBIOS HORMONALES -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#d63384;">🔬 Sección 4: Cambios hormonales en menopausia</div>
+
+  <div class="cascade">
+    <div class="cascade-box" style="background:#fce7f3;">
+      <strong style="color:#831843;">↓ Inhibina</strong>
+      <span style="color:#9d174d;">Falla folicular</span>
+    </div>
+    <div class="arrow-right">→</div>
+    <div class="cascade-box" style="background:#e9d5ff;">
+      <strong style="color:#5b21b6;">↑ FSH</strong>
+      <span style="color:#6d28d9;">Adenohipófisis</span>
+    </div>
+    <div class="arrow-right">→</div>
+    <div class="cascade-box" style="background:#fce7f3;">
+      <strong style="color:#831843;">↓ Estradiol</strong>
+      <span style="color:#9d174d;">Ovario inactivo</span>
+    </div>
+    <div class="arrow-right">→</div>
+    <div class="cascade-box" style="background:#e9d5ff;">
+      <strong style="color:#5b21b6;">↑↑ FSH</strong>
+      <span style="color:#6d28d9;">Sin feedback</span>
+    </div>
+    <div class="arrow-right">→</div>
+    <div class="cascade-box" style="background:#fef3c7;">
+      <strong style="color:#92400e;">↑ GnRH · ↑ Estrona</strong>
+      <span style="color:#92400e;">Tejido adiposo</span>
+    </div>
+  </div>
+
+  <div class="note-bar" style="background:#fce7f3; color:#7a1040;">
+    ↓ Estradiol &nbsp;·&nbsp; ↓ Progesterona &nbsp;·&nbsp; ↓ Inhibina &nbsp;→&nbsp; ↑ FSH &nbsp;·&nbsp; ↑ LH &nbsp;·&nbsp; ↑ GnRH &nbsp;→&nbsp; ↑ Estrona (tejido adiposo)
+  </div>
+
+  <!-- ======================== -->
+  <!-- ESCALA STRAW -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#7c3aed;">📅 Sección 5: Escala STRAW</div>
+
+  <div class="straw-wrap">
+    <div class="straw-label">Estadios del envejecimiento reproductivo · Eje: Fecha Última Menstruación (FMP)</div>
+    <div class="timeline-line">
+      <div class="fmp-dot"></div>
+      <div class="fmp-label">FMP</div>
+    </div>
+    <div class="straw-grid" style="margin-top:14px;">
+      <div class="straw-phase" style="background:rgba(192,132,200,0.8);">
+        <strong style="color:#fff;">Reproductiva</strong>
+        <span style="color:#fff;">FSH normal<br>Ciclos regulares</span>
+      </div>
+      <div class="straw-phase" style="background:rgba(244,114,182,0.8);">
+        <strong style="color:#fff;">Trans. temprana</strong>
+        <span style="color:#fff;">↑FSH · Ciclos variables<br>Omisión ≥2 ciclos</span>
+      </div>
+      <div class="straw-phase" style="background:rgba(214,51,132,0.8);">
+        <strong style="color:#fff;">Trans. tardía *</strong>
+        <span style="color:#fff;">↑FSH · Amenorrea<br>≥60 días</span>
+      </div>
+      <div class="straw-phase" style="background:rgba(124,58,237,0.8);">
+        <strong style="color:#fff;">Posmenopausia</strong>
+        <span style="color:#fff;">Incipiente: 1-4 años<br>↑↑FSH · Sin ciclos</span>
+      </div>
+    </div>
+    <p style="font-size:9px; color:#5b21b6; margin-top:10px; text-align:center;">* Las fases tardías se caracterizan por síntomas vasomotores prominentes</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- MANIFESTACIONES CLINICAS -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#e8a0c0; color:#7a1040;">🌡️ Sección 6: Manifestaciones clínicas</div>
+
+  <div style="background:rgba(255,240,248,0.95); border-radius:12px; padding:16px;">
+    <div class="grid-3" style="gap:10px; margin-bottom:10px;">
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">🔥 Sofocos / Bochornos</strong>
+        <span style="color:#9d174d;">Síntoma más frecuente</span>
+      </div>
+      <div class="pill" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">🌙 Alt. del sueño</strong>
+        <span style="color:#6d28d9;">Insomnio, despertares</span>
+      </div>
+      <div class="pill" style="background:#fef3c7;">
+        <strong style="color:#92400e;">😔 Cambios emocionales</strong>
+        <span style="color:#92400e;">Depresión, labilidad afectiva</span>
+      </div>
+    </div>
+    <div class="grid-3" style="gap:10px;">
+      <div class="pill" style="background:#e0f2fe;">
+        <strong style="color:#0c4a6e;">💧 Sequedad vaginal</strong>
+        <span style="color:#0c4a6e;">Dispareunia, atrofia</span>
+      </div>
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">🩸 Alt. menstruales</strong>
+        <span style="color:#9d174d;">Ciclos variables, oligomenorrea</span>
+      </div>
+      <div class="pill" style="background:#f3e8ff;">
+        <strong style="color:#5b21b6;">🧠 Alt. cognitivas</strong>
+        <span style="color:#6d28d9;">↓ Serotonina como neurotransmisor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- CONSECUENCIAS LARGO PLAZO -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#9333ea;">⚡ Sección 7: Consecuencias a largo plazo (↓ estrógenos)</div>
+
+  <div class="grid-3">
+    <div class="card bl-orange bg-orange-light">
+      <h3 style="color:#9a3412;">🦴 Osteoporosis</h3>
+      <ul style="color:#9a3412; font-size:11px; margin-top:6px; padding-left:14px;">
+        <li>↑ Expresión ligando RANK</li>
+        <li>↑ Actividad osteoclastos</li>
+        <li>↓ Apoptosis osteoclastos</li>
+        <li>→ Pérdida ósea acelerada</li>
+      </ul>
+      <p style="font-size:9px; font-weight:600; color:#c2410c; margin-top:8px;">Densitometría &gt;60 años</p>
+    </div>
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">❤️ Enf. cardiovascular</h3>
+      <ul style="color:#7a1040; font-size:11px; margin-top:6px; padding-left:14px;">
+        <li>↓ Colesterol HDL</li>
+        <li>↑ LDL / triglicéridos</li>
+        <li>↑ Riesgo ateroesclerosis</li>
+        <li>↑ Riesgo IAM / ACV</li>
+      </ul>
+      <p style="font-size:9px; font-weight:600; color:#9d174d; margin-top:8px;">Perfil lipídico, glucosa sérica</p>
+    </div>
+    <div class="card bl-purple bg-purple-light">
+      <h3 style="color:#5b21b6;">🧠 Alteraciones SNC</h3>
+      <ul style="color:#6d28d9; font-size:11px; margin-top:6px; padding-left:14px;">
+        <li>↓ Serotonina</li>
+        <li>Depresión, ansiedad</li>
+        <li>Alt. memoria / cognición</li>
+        <li>Riesgo demencia (debatido)</li>
+      </ul>
+      <p style="font-size:9px; font-weight:600; color:#7e22ce; margin-top:8px;">TSH sérica obligatoria</p>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- DIAGNOSTICO -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#e8a0c0; color:#7a1040;">🔍 Sección 8-9: Diagnóstico y diagnóstico diferencial</div>
+
+  <div class="grid-2">
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">Diagnóstico de menopausia</h3>
+      <ul style="color:#7a1040; font-size:11px; margin-top:8px; padding-left:14px;">
+        <li>Transición menopaúsica: clínico, por síntomas</li>
+        <li>Ciclos regulares: 12 meses amenorrea (STRAW)</li>
+      </ul>
+      <p style="color:#7a1040; font-size:11px; margin-top:8px; font-weight:600;">Situaciones especiales (medir FSH):</p>
+      <ul style="color:#9d174d; font-size:10px; padding-left:14px; margin-top:4px;">
+        <li>Trastornos del ciclo menstrual subyacentes</li>
+        <li>Uso de ACOs: suspender y medir FSH 2-4 sem.</li>
+        <li>Poshisterectomía / ablación endometrial</li>
+      </ul>
+    </div>
+    <div class="card bl-orange bg-orange-light">
+      <h3 style="color:#9a3412;">Diagnóstico diferencial</h3>
+      <ul style="color:#9a3412; font-size:12px; margin-top:8px; padding-left:14px; line-height:1.9;">
+        <li>Embarazo</li>
+        <li>Hipertiroidismo</li>
+        <li>Hipotiroidismo</li>
+        <li>Hiperprolactinemia</li>
+      </ul>
+      <p style="font-size:9px; color:#c2410c; margin-top:8px;">Síntomas pueden solaparse con patología tiroidea</p>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- ESTUDIOS COMPLEMENTARIOS -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#7c3aed;">🧪 Sección 10: Estudios complementarios (perimenopausia)</div>
+
+  <div style="background:rgba(245,243,255,0.95); border-radius:12px; padding:16px;">
+    <div class="grid-3" style="gap:8px; margin-bottom:8px;">
+      <div class="pill" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Citología cervical</strong>
+        <span style="color:#6d28d9;">Detección cáncer cervicouterino</span>
+      </div>
+      <div class="pill" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Perfil lipídico</strong>
+        <span style="color:#6d28d9;">Riesgo cardiovascular, sd. metabólico</span>
+      </div>
+      <div class="pill" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Glucosa sérica</strong>
+        <span style="color:#6d28d9;">Resistencia a insulina, sd. metabólico</span>
+      </div>
+    </div>
+    <div class="grid-3" style="gap:8px; margin-bottom:8px;">
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">Mastografía basal</strong>
+        <span style="color:#9d174d;">Comparativa si se inicia THS</span>
+      </div>
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">Ultrasonido pélvico</strong>
+        <span style="color:#9d174d;">Patología uterina, ovárica, endometrial</span>
+      </div>
+      <div class="pill" style="background:#fce7f3;">
+        <strong style="color:#831843;">EGO / TSH sérica</strong>
+        <span style="color:#9d174d;">IVU · Descartar hipotiroidismo</span>
+      </div>
+    </div>
+    <div class="note-bar" style="background:#fef3c7; color:#92400e;">
+      Densitometría ósea → en mayores de 60 años (↑ riesgo osteoporosis)
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- THS -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#d63384;">💊 Sección 11-12: Terapia hormonal sustitutiva (THS)</div>
+
+  <div class="note-bar" style="background:#fce7f3; color:#831843; font-size:12px; padding:12px;">
+    Indicación principal: síntomas vasomotores → mejorar calidad de vida<br>
+    <span style="font-weight:400; font-size:11px; color:#9d174d;">Iniciar en los primeros 10 años de menopausia o antes de los 60 años · Sin contraindicaciones</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">Mujeres CON útero</h3>
+      <p style="color:#7a1040; margin-top:6px;"><strong>Estrógeno + Progestágeno</strong></p>
+      <p style="font-size:11px; color:#9d174d;">Para prevenir hiperplasia y cáncer endometrial</p>
+      <p style="font-size:11px; color:#9d174d; margin-top:4px;">Progestágeno: 12-14 días/mes</p>
+    </div>
+    <div class="card bl-blue bg-blue-light">
+      <h3 style="color:#1e3a8a;">Mujeres histerectomizadas</h3>
+      <p style="color:#1e40af; margin-top:6px;"><strong>Solo estrógenos</strong></p>
+      <p style="font-size:11px; color:#1e40af;">Sin necesidad de progestágeno</p>
+    </div>
+  </div>
+
+  <!-- Esquemas -->
+  <div style="background:rgba(245,243,255,0.95); border-radius:12px; padding:16px;">
+    <p style="font-size:13px; font-weight:700; color:#4c1d95; margin-bottom:12px;">Esquemas de THS</p>
+    <div class="esquemas-grid">
+      <div class="esquema-box" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Cíclica</strong>
+        <span style="color:#6d28d9;">E días 1-25<br>P días 14-25</span>
+      </div>
+      <div class="esquema-box" style="background:#fce7f3;">
+        <strong style="color:#831843;">Cíclica combinada</strong>
+        <span style="color:#9d174d;">E + P días 1-25</span>
+      </div>
+      <div class="esquema-box" style="background:#e9d5ff;">
+        <strong style="color:#5b21b6;">Continua cíclica</strong>
+        <span style="color:#6d28d9;">E diario<br>P desde día 14 ×14d</span>
+      </div>
+      <div class="esquema-box" style="background:#fce7f3;">
+        <strong style="color:#831843;">Continua combinada</strong>
+        <span style="color:#9d174d;">E + P diario<br>sin descanso</span>
+      </div>
+      <div class="esquema-box" style="background:#fef3c7;">
+        <strong style="color:#92400e;">Intermitente combinada</strong>
+        <span style="color:#92400e;">E diario<br>P 3d on / 3d off</span>
+      </div>
+    </div>
+    <p style="font-size:10px; color:#4c1d95; margin-top:10px; font-weight:600;">E = estrógeno &nbsp;·&nbsp; P = progestágeno</p>
+    <p style="font-size:9px; color:#5b21b6; margin-top:4px;">Estrategia global: estilo de vida saludable · PA ≤130/80 · Colesterol ≤200 · Triglicéridos ≤150 · Glucosa ≤120 mg/dL · No tabaco</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- FARMACOS THS -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#9333ea;">💉 Sección 13: Fármacos utilizados en THS</div>
+
+  <div class="grid-2">
+    <div class="card bl-pink bg-pink-light">
+      <h3 style="color:#9d174d;">Estrógenos</h3>
+      <p style="color:#7a1040; font-weight:600; margin-top:6px;">Naturales:</p>
+      <p style="color:#9d174d; font-size:11px;">· Estradiol &nbsp;·&nbsp; Estriol</p>
+      <p style="color:#7a1040; font-weight:600; margin-top:6px;">Sintéticos:</p>
+      <p style="color:#9d174d; font-size:11px;">· Etinilestradiol &nbsp;·&nbsp; Mestranol<br>· Dietilestilbestrol<br>· Estrógenos conjugados</p>
+    </div>
+    <div class="card bl-purple bg-purple-light">
+      <h3 style="color:#5b21b6;">Progestágenos</h3>
+      <p style="color:#4c1d95; font-weight:600; margin-top:6px;">Natural: Progesterona micronizada</p>
+      <p style="color:#4c1d95; font-weight:600; margin-top:6px;">Análogos progesterona:</p>
+      <p style="color:#5b21b6; font-size:11px;">· Medroxiprogesterona &nbsp;·&nbsp; Ciproterona<br>· Hidroxiprogesterona</p>
+      <p style="color:#4c1d95; font-weight:600; margin-top:6px;">Análogos testosterona:</p>
+      <p style="color:#5b21b6; font-size:11px;">· Noretindrona &nbsp;·&nbsp; Levonorgestrel</p>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- CONTRAINDICACIONES -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#dc2626;">🚫 Sección 14: Contraindicaciones de THS</div>
+
+  <div class="grid-2">
+    <div class="card bl-red bg-red-light">
+      <h3 style="color:#7f1d1d;">Contraindicaciones ABSOLUTAS</h3>
+      <div style="margin-top:8px;">
+        <div class="contra-item" style="color:#7f1d1d;">🚫 Cáncer de mama presente o pasado</div>
+        <div class="contra-item" style="color:#7f1d1d;">🚫 Cáncer endometrio activo / avanzado</div>
+        <div class="contra-item" style="color:#7f1d1d;">🚫 Tromboembolismo pulmonar</div>
+        <div class="contra-item" style="color:#7f1d1d;">🚫 Sangrado uterino inexplicado</div>
+        <div class="contra-item" style="color:#7f1d1d;">🚫 Hepatopatía aguda severa</div>
+      </div>
+    </div>
+    <div class="card bl-orange bg-orange-light">
+      <h3 style="color:#9a3412;">Contraindicaciones RELATIVAS</h3>
+      <div style="margin-top:8px;">
+        <div class="contra-item" style="color:#9a3412;">· Antecedente de tromboembolismo</div>
+        <div class="contra-item" style="color:#9a3412;">· Lupus eritematoso</div>
+        <div class="contra-item" style="color:#9a3412;">· Porfirias</div>
+        <div class="contra-item" style="color:#9a3412;">· Hiperplasia endometrial no tratada</div>
+        <div class="contra-item" style="color:#9a3412;">· Enf. coronaria / ACV previo</div>
+        <div class="contra-item" style="color:#9a3412;">· Demencia</div>
+        <div class="contra-item" style="color:#9a3412;">· Otosclerosis &nbsp;·&nbsp; Negación personal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- VITAMINA D Y CALCIO -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#f97316;">☀️ Sección 15: Vitamina D y Calcio</div>
+
+  <div class="grid-2">
+    <div class="card bl-orange bg-orange-light">
+      <h3 style="color:#9a3412;">☀️ Vitamina D</h3>
+      <ul style="color:#9a3412; font-size:11px; margin-top:8px; padding-left:14px; line-height:1.8;">
+        <li>600 UI/día posmenopáusicas (bajo riesgo de fracturas)</li>
+        <li><strong>800 UI/día en alto riesgo osteoporosis</strong> (mayores de 60 años)</li>
+      </ul>
+    </div>
+    <div class="card bl-yellow bg-yellow-light">
+      <h3 style="color:#713f12;">🥛 Calcio</h3>
+      <ul style="color:#713f12; font-size:11px; margin-top:8px; padding-left:14px; line-height:1.8;">
+        <li>31-50 años: <strong>1000 mg/día</strong></li>
+        <li>≥51 años: <strong>1200 mg/día</strong></li>
+        <li>Preferir fuente dietética (lácteos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-bar" style="background:#ffedd5; color:#9a3412;">
+    Vit D: Piel (luz UV) → Hígado (25-OH) → Riñón (1,25-OH = forma activa) → Absorción intestinal de calcio · ↓ PTH
+  </div>
+
+  <!-- ======================== -->
+  <!-- TX NO HORMONAL -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#059669;">🌿 Sección 16: Tratamiento no hormonal</div>
+
+  <div style="background:rgba(236,253,245,0.95); border-radius:12px; padding:16px;">
+    <p style="font-size:12px; font-weight:700; color:#065f46; margin-bottom:12px;">Fármacos con prescripción (síntomas vasomotores + emocionales)</p>
+    <div class="grid-4" style="gap:10px; margin-bottom:10px;">
+      <div class="pill" style="background:#d1fae5;">
+        <strong style="color:#065f46;">SSRIs / SNRIs</strong>
+        <span style="color:#065f46;">· Fluoxetina<br>· Paroxetina<br>· Venlafaxina<br>· Desvenlafaxina</span>
+      </div>
+      <div class="pill" style="background:#d1fae5;">
+        <strong style="color:#065f46;">Anticonvulsivos</strong>
+        <span style="color:#065f46;">· Gabapentina<br>(útil para sofocos)</span>
+      </div>
+      <div class="pill" style="background:#d1fae5;">
+        <strong style="color:#065f46;">Antihipertensivo</strong>
+        <span style="color:#065f46;">· Clonidina<br>(reduce sofocos)</span>
+      </div>
+      <div class="pill" style="background:#fef3c7;">
+        <strong style="color:#92400e;">Otros</strong>
+        <span style="color:#92400e;">· Mirtazapina<br>· Trazodona</span>
+      </div>
+    </div>
+    <div class="note-bar" style="background:#d1fae5; color:#065f46;">
+      Sin prescripción: Isoflavonas de soya/trébol · Cimicifuga racemosa · Dong quai · Vitamina E
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- FACTORES INICIO PUBERTAD -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#c084c8; color:#fff;">🌺 Factores que influyen en el inicio puberal</div>
+
+  <div style="background:rgba(253,244,255,0.95); border-radius:12px; padding:16px;">
+    <p style="font-size:11px; color:#6d28d9; margin-bottom:6px;">La edad de inicio de pubertad y menarquia está influida por: <strong>factores genéticos</strong> · salud general · entorno social · exposiciones ambientales</p>
+    <p style="font-size:11px; color:#6d28d9; margin-bottom:6px;">Neuropéptidos clave: <strong>Kisspeptinas</strong> (activadoras GnRH) · GABA (inhibidor) · Glutamato (excitador) · Neuropéptido Y</p>
+    <p style="font-size:11px; color:#7e22ce;"><strong>Leptina:</strong> señal metabólica que activa GnRH cuando hay suficiente masa grasa corporal</p>
+  </div>
+
+  <!-- ======================== -->
+  <!-- TABLA RESUMEN HORMONAL -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#7c3aed;">📋 Resumen hormonal comparativo</div>
+
+  <div style="background:rgba(245,243,255,0.95); border-radius:12px; padding:16px; overflow-x:auto;">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th style="text-align:left;">Hormona</th>
+          <th>Edad reproductiva</th>
+          <th>Perimenopausia</th>
+          <th>Menopausia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Estradiol</td>
+          <td style="color:#065f46;">Normal ↔</td>
+          <td style="color:#c2410c;">Variable ↕</td>
+          <td style="color:#dc2626;">↓↓ Muy bajo</td>
+        </tr>
+        <tr>
+          <td>FSH</td>
+          <td style="color:#065f46;">Normal</td>
+          <td style="color:#c2410c;">↑ Leve</td>
+          <td style="color:#dc2626;">↑↑ Elevada</td>
+        </tr>
+        <tr>
+          <td>Progesterona</td>
+          <td style="color:#065f46;">Normal · Cíclica</td>
+          <td style="color:#c2410c;">↓ Reducida</td>
+          <td style="color:#dc2626;">↓↓ Mínima</td>
+        </tr>
+        <tr>
+          <td>GnRH</td>
+          <td style="color:#065f46;">Normal pulsátil</td>
+          <td style="color:#c2410c;">↑ Leve</td>
+          <td style="color:#dc2626;">↑↑↑ Elevada</td>
+        </tr>
+        <tr>
+          <td>Estrona</td>
+          <td style="color:#065f46;">Normal</td>
+          <td style="color:#c2410c;">Variable</td>
+          <td style="color:#059669;">↑ (fuente adiposa)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======================== -->
+  <!-- DATOS CLAVE EXAMEN -->
+  <!-- ======================== -->
+  <div class="sec-title" style="background:#d63384;">⭐ Datos clave para recordar en el examen</div>
+
+  <div style="background:rgba(255,240,248,0.95); border-radius:12px; padding:16px;">
+    <div class="fact-grid">
+      <div class="fact-item" style="background:#fce7f3; color:#7a1040;">Menarquia: 2.6 años después del inicio puberal</div>
+      <div class="fact-item" style="background:#d1fae5; color:#065f46;">Diagnóstico menopausia: 12 meses amenorrea</div>
+      <div class="fact-item" style="background:#e9d5ff; color:#5b21b6;">GnRH: neuronas de placoda olfativa (semanas 6-9)</div>
+      <div class="fact-item" style="background:#fce7f3; color:#7a1040;">FSH diagnóstica en: ACO, histerectomía, alt. ciclo</div>
+      <div class="fact-item" style="background:#fce7f3; color:#7a1040;">Pubertad precoz DG: eje HHG activado precoz</div>
+      <div class="fact-item" style="background:#e9d5ff; color:#5b21b6;">Sin útero → solo estrógenos (sin progestágeno)</div>
+      <div class="fact-item" style="background:#e9d5ff; color:#5b21b6;">IOP: &lt;40 años · Menopausia precoz: 40-45 años</div>
+      <div class="fact-item" style="background:#d1fae5; color:#065f46;">THS: preferir ≤10 años posmenopausia o &lt;60 años</div>
+      <div class="fact-item" style="background:#fce7f3; color:#7a1040;">THS absoluta: Ca mama, endometrio, TEP, sangrado</div>
+      <div class="fact-item" style="background:#fce7f3; color:#7a1040;">↓ Estrógenos → ↑ RANK → ↑ osteoclastos → osteoporosis</div>
+      <div class="fact-item" style="background:#fef3c7; color:#92400e;">Calcio ≥51 años: 1200 mg/día</div>
+      <div class="fact-item" style="background:#fef3c7; color:#92400e;">Vitamina D riesgo alto: 800 UI/día</div>
+    </div>
+  </div>
+
+  <!-- MENSAJE FINAL -->
+  <div class="mensaje">
+    <h3>✨ Mensaje clave</h3>
+    <p>"La menopausia es un proceso fisiológico natural; el tratamiento busca mejorar la calidad de vida y prevenir complicaciones a largo plazo."</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Fuentes: Speroff 8ª ed. · Williams Ginecología 2ª ed. · UpToDate (Casper 2022) · Torres Jiménez UNAM 2018
+  </div>
+
+</div>
+</body>
+</html>
+EOF
+echo "done"
+Salida
+
+done
